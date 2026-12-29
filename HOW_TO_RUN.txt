@@ -1,0 +1,25 @@
+MINI CITY — BUILD YOUR WORLD
+
+WINDOWS (EASIEST)
+1. Install Node.js 22 LTS from https://nodejs.org/ if it is not installed.
+2. Extract the ZIP file.
+3. Open the extracted mini-city-build-your-world folder.
+4. Double-click RUN_GAME.bat.
+5. Wait for the terminal to print a local URL (usually http://localhost:5173).
+6. Open that URL in Chrome or Edge. Keep the terminal window open while playing.
+
+MANUAL START
+1. Open the extracted project folder in VS Code or a terminal.
+2. Run: npm install
+3. Run: npm run dev
+4. Open: http://localhost:5173
+
+STOP THE GAME
+Press Ctrl+C in the terminal window.
+
+PRODUCTION BUILD
+Run: npm run build
+The deployable static site is created in the dist folder.
+
+NOTE
+The first npm install needs an internet connection to download React, Vite and Three.js. Game saves stay in the same browser on the same device; click SAVE CITY before closing the game.
