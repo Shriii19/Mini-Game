@@ -62,3 +62,4 @@ QUICK NOTES
 - Choose 1x, 2x or 3x to change simulation speed.
 - Residential population grows gradually as capacity is available.
 - Adjust the tax rate to balance income and happiness.
+- Monitor electricity and water supply and demand.
