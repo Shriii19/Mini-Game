@@ -34,6 +34,7 @@ test('normalizeSave repairs invalid save fields', () => {
     happiness: 150,
     day: 0,
     taxRate: 30,
+    savedAt: 'not-a-date',
   });
 
   assert.equal(saved.items.length, 1);
@@ -43,4 +44,5 @@ test('normalizeSave repairs invalid save fields', () => {
   assert.equal(saved.happiness, 100);
   assert.equal(saved.day, 1);
   assert.equal(saved.taxRate, 18);
+  assert.equal(saved.savedAt, null);
 });

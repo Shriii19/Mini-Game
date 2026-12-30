@@ -52,5 +52,8 @@ export function normalizeSave(data) {
     cityName: typeof data.cityName === 'string' && data.cityName.trim()
       ? data.cityName.trim().slice(0, 22)
       : 'New Haven',
+    savedAt: typeof data.savedAt === 'string' && !Number.isNaN(Date.parse(data.savedAt))
+      ? data.savedAt
+      : null,
   };
 }
