@@ -42,3 +42,4 @@ QUICK NOTES
 - The production output is written to the dist folder.
 - Run npm run preview to serve a local production preview.
 - Run npm test to execute the automated game-rule tests.
+- Run npm run check for tests followed by a production build.
