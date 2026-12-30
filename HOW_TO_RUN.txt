@@ -37,3 +37,4 @@ QUICK NOTES
 - The first npm install downloads project dependencies from the internet.
 - On Windows, RUN_GAME.bat is the shortest way to start the game.
 - Open the extracted mini-city-build-your-world folder before running commands.
+- Open a VS Code terminal at the project root for manual commands.
