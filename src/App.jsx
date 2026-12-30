@@ -257,7 +257,7 @@ export default function App() {
 
   return (
     <div className="game-shell">
-      <canvas className="city-canvas" ref={canvasRef} aria-label="3D city building world" />
+      <canvas className="city-canvas" ref={canvasRef} aria-label="3D city building world" tabIndex={0} />
       <div className="world-vignette" />
 
       <header className="topbar">
