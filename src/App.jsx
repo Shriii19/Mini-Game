@@ -305,8 +305,8 @@ export default function App() {
           {activePanel === 'build' && <>
             <div className="panel-heading"><div><span className="eyebrow">CITY DEVELOPMENT</span><h2>Build menu</h2></div><span className="count-pill">{metrics.buildings} BUILT</span></div>
             <div className="tool-row">
-              <button className={`tool-chip ${activeTool === 'inspect' ? 'selected' : ''}`} onClick={() => setActiveTool('inspect')}>⌖ Inspect</button>
-              <button className={`tool-chip ${activeTool === 'bulldoze' ? 'selected danger-tool' : ''}`} onClick={() => { setActiveTool('bulldoze'); setSelectedId(null); }}>⌫ Bulldoze</button>
+              <button className={`tool-chip ${activeTool === 'inspect' ? 'selected' : ''}`} type="button" aria-pressed={activeTool === 'inspect'} onClick={() => setActiveTool('inspect')}>⌖ Inspect</button>
+              <button className={`tool-chip ${activeTool === 'bulldoze' ? 'selected danger-tool' : ''}`} type="button" aria-pressed={activeTool === 'bulldoze'} onClick={() => { setActiveTool('bulldoze'); setSelectedId(null); }}>⌫ Bulldoze</button>
             </div>
             <div className="category-tabs">
               {CATEGORY_ORDER.map((cat) => <button key={cat} className={activeCategory === cat ? 'active' : ''} onClick={() => setActiveCategory(cat)}>{cat}</button>)}
