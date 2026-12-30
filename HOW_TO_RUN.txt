@@ -64,3 +64,4 @@ QUICK NOTES
 - Adjust the tax rate to balance income and happiness.
 - Monitor electricity and water supply and demand.
 - Track happiness, pollution, healthcare, education and safety.
+- Population milestones unlock additional buildings.
