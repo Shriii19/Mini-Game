@@ -45,3 +45,4 @@ QUICK NOTES
 - Run npm run check for tests followed by a production build.
 - City saves are stored in browser local storage.
 - Saves remain on the browser and device used to create them.
+- Click SAVE CITY before closing or refreshing the game.
