@@ -34,3 +34,4 @@ QUICK NOTES
 - This project uses npm for dependency and script management.
 - Chrome or Edge provides the recommended WebGL experience.
 - Enable hardware WebGL support if the 3D scene does not render.
+- The first npm install downloads project dependencies from the internet.
