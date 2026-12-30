@@ -23,7 +23,11 @@ test('hasAdjacentRoad only matches orthogonal neighbours', () => {
 
 test('normalizeSave repairs invalid save fields', () => {
   const saved = normalizeSave({
-    items: [{ id: 'road-1', type: 'road', col: 1, row: 1 }, null],
+    items: [
+      { id: 'road-1', type: 'road', col: 1, row: 1, level: 0 },
+      { id: 'bad-1', type: 'road', col: 22, row: 1 },
+      null,
+    ],
     funds: -20,
     population: -4,
     happiness: 150,
@@ -32,6 +36,7 @@ test('normalizeSave repairs invalid save fields', () => {
   });
 
   assert.equal(saved.items.length, 1);
+  assert.equal(saved.items[0].level, 1);
   assert.equal(saved.funds, -20);
   assert.equal(saved.population, 0);
   assert.equal(saved.happiness, 100);

@@ -26,7 +26,14 @@ export function normalizeSave(data) {
     && typeof item.type === 'string'
     && Number.isInteger(item.col)
     && Number.isInteger(item.row)
-  );
+    && item.col >= 0
+    && item.row >= 0
+    && item.col < 22
+    && item.row < 22
+  ).map((item) => ({
+    ...item,
+    level: Number.isInteger(item.level) && item.level > 0 ? item.level : 1,
+  }));
 
   return {
     ...data,
