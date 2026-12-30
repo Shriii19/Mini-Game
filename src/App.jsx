@@ -269,7 +269,7 @@ export default function App() {
           {cityRename ? (
             <form className="rename-form" onSubmit={(e) => { e.preventDefault(); setCityName(renamed.trim() || 'New Haven'); setCityRename(false); }}>
               <input value={renamed} onChange={(e) => setRenamed(e.target.value)} maxLength={22} autoFocus />
-              <button className="tiny-confirm">Save</button>
+              <button className="tiny-confirm" type="submit">Save</button>
             </form>
           ) : <button className="city-name-button" onClick={() => { setRenamed(cityName); setCityRename(true); }}>{cityName} <span>✎</span></button>}
           <span className="city-status"><i /> CITY OPERATING</span>
