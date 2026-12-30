@@ -44,7 +44,7 @@ export function normalizeSave(data) {
   return {
     ...data,
     items,
-    funds: Number.isFinite(data.funds) ? data.funds : 18000,
+    funds: Number.isFinite(data.funds) ? Math.max(0, data.funds) : 18000,
     population: Number.isFinite(data.population) ? Math.max(0, data.population) : 0,
     happiness: Number.isFinite(data.happiness) ? clamp(data.happiness, 0, 100) : 65,
     day: Number.isFinite(data.day) ? Math.max(1, data.day) : 1,

@@ -39,7 +39,7 @@ test('normalizeSave repairs invalid save fields', () => {
 
   assert.equal(saved.items.length, 1);
   assert.equal(saved.items[0].level, 5);
-  assert.equal(saved.funds, -20);
+  assert.equal(saved.funds, 0);
   assert.equal(saved.population, 0);
   assert.equal(saved.happiness, 100);
   assert.equal(saved.day, 1);
