@@ -56,3 +56,4 @@ QUICK NOTES
 - Most buildings need to be placed next to a road.
 - Use the arrow or crosshair tool to inspect a structure.
 - Inspect eligible structures to find available upgrades.
+- Bulldozing removes a structure and returns a partial refund.
