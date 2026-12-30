@@ -40,3 +40,4 @@ QUICK NOTES
 - Open a VS Code terminal at the project root for manual commands.
 - Run npm run build to create a production build.
 - The production output is written to the dist folder.
+- Run npm run preview to serve a local production preview.
