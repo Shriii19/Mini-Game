@@ -57,3 +57,4 @@ QUICK NOTES
 - Use the arrow or crosshair tool to inspect a structure.
 - Inspect eligible structures to find available upgrades.
 - Bulldozing removes a structure and returns a partial refund.
+- City Hall cannot be removed by the bulldoze tool.
