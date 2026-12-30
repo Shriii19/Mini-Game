@@ -20,6 +20,7 @@ export function hasAdjacentRoad(items, col, row) {
 export function normalizeSave(data) {
   if (!data || !Array.isArray(data.items)) return null;
 
+  const occupied = new Set();
   const items = data.items.filter((item) =>
     item
     && typeof item.id === 'string'
@@ -30,7 +31,12 @@ export function normalizeSave(data) {
     && item.row >= 0
     && item.col < 22
     && item.row < 22
-  ).map((item) => ({
+  ).filter((item) => {
+    const key = `${item.col}:${item.row}`;
+    if (occupied.has(key)) return false;
+    occupied.add(key);
+    return true;
+  }).map((item) => ({
     ...item,
     level: Number.isInteger(item.level) && item.level > 0 ? item.level : 1,
   }));
