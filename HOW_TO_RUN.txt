@@ -51,3 +51,4 @@ QUICK NOTES
 - Left-drag in the 3D view to orbit the camera.
 - Right-drag in the 3D view to pan the camera.
 - Use the mouse wheel to zoom the camera in or out.
+- Select a building card before clicking an empty tile.
