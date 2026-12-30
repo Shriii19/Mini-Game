@@ -117,6 +117,7 @@ export default function App() {
   useEffect(() => {
     if (speed === 0) return undefined;
     const timer = window.setInterval(() => {
+      if (document.hidden) return;
       setDay((currentDay) => currentDay + 1);
       setFunds((currentFunds) => currentFunds + metrics.net);
       setPopulation((currentPopulation) => {
