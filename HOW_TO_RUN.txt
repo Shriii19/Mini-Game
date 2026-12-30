@@ -46,3 +46,4 @@ QUICK NOTES
 - City saves are stored in browser local storage.
 - Saves remain on the browser and device used to create them.
 - Click SAVE CITY before closing or refreshing the game.
+- Use the load icon to restore the saved city in the current browser.
