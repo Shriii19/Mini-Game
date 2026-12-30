@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { clamp, hasAdjacentRoad, isInGrid, normalizeSave } from '../src/gameRules.js';
+
+test('clamp keeps values within a range', () => {
+  assert.equal(clamp(-2, 0, 10), 0);
+  assert.equal(clamp(12, 0, 10), 10);
+  assert.equal(clamp(4, 0, 10), 4);
+});
+
+test('isInGrid rejects coordinates outside the map', () => {
+  assert.equal(isInGrid(0, 21, 22), true);
+  assert.equal(isInGrid(-1, 4, 22), false);
+  assert.equal(isInGrid(22, 4, 22), false);
+  assert.equal(isInGrid(1.5, 4, 22), false);
+});
+
+test('hasAdjacentRoad only matches orthogonal neighbours', () => {
+  const items = [{ type: 'road', col: 10, row: 9 }];
+  assert.equal(hasAdjacentRoad(items, 10, 10), true);
+  assert.equal(hasAdjacentRoad(items, 9, 9), false);
+});
+
+test('normalizeSave repairs invalid save fields', () => {
+  const saved = normalizeSave({
+    items: [{ id: 'road-1', type: 'road', col: 1, row: 1 }, null],
+    funds: -20,
+    population: -4,
+    happiness: 150,
+    day: 0,
+    taxRate: 30,
+  });
+
+  assert.equal(saved.items.length, 1);
+  assert.equal(saved.funds, -20);
+  assert.equal(saved.population, 0);
+  assert.equal(saved.happiness, 100);
+  assert.equal(saved.day, 1);
+  assert.equal(saved.taxRate, 18);
+});

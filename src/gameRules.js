@@ -1,0 +1,43 @@
+export const clamp = (value, minimum, maximum) =>
+  Math.max(minimum, Math.min(maximum, value));
+
+export function isInGrid(col, row, gridSize) {
+  return Number.isInteger(col)
+    && Number.isInteger(row)
+    && col >= 0
+    && row >= 0
+    && col < gridSize
+    && row < gridSize;
+}
+
+export function hasAdjacentRoad(items, col, row) {
+  return items.some((item) =>
+    item.type === 'road'
+    && Math.abs(item.col - col) + Math.abs(item.row - row) === 1
+  );
+}
+
+export function normalizeSave(data) {
+  if (!data || !Array.isArray(data.items)) return null;
+
+  const items = data.items.filter((item) =>
+    item
+    && typeof item.id === 'string'
+    && typeof item.type === 'string'
+    && Number.isInteger(item.col)
+    && Number.isInteger(item.row)
+  );
+
+  return {
+    ...data,
+    items,
+    funds: Number.isFinite(data.funds) ? data.funds : 18000,
+    population: Number.isFinite(data.population) ? Math.max(0, data.population) : 0,
+    happiness: Number.isFinite(data.happiness) ? clamp(data.happiness, 0, 100) : 65,
+    day: Number.isFinite(data.day) ? Math.max(1, data.day) : 1,
+    taxRate: Number.isFinite(data.taxRate) ? clamp(data.taxRate, 3, 18) : 9,
+    cityName: typeof data.cityName === 'string' && data.cityName.trim()
+      ? data.cityName.trim().slice(0, 22)
+      : 'New Haven',
+  };
+}
