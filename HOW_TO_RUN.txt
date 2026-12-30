@@ -58,3 +58,4 @@ QUICK NOTES
 - Inspect eligible structures to find available upgrades.
 - Bulldozing removes a structure and returns a partial refund.
 - City Hall cannot be removed by the bulldoze tool.
+- Use the simulation controls to pause time.
