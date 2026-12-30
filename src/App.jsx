@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CityScene } from './game/CityScene.js';
 import { CATALOG, CATEGORY_ORDER, getBuilding } from './game/catalog.js';
+import { clamp as clampValue, hasAdjacentRoad, isInGrid, normalizeSave } from './gameRules.js';
 
 const SAVE_KEY = 'mini-city-world-save-v1';
 const GRID = 22;
@@ -16,7 +17,7 @@ const starterItems = [
 
 const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.round(value));
 const sum = (arr, fn) => arr.reduce((total, item) => total + (fn(item) || 0), 0);
-const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+const clamp = (n, min, max) => clampValue(n, min, max);
 const uniqueId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 
 function calculateMetrics(items, population, taxRate) {
@@ -53,9 +54,7 @@ function loadSave() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed.items)) return null;
-    return parsed;
+    return normalizeSave(JSON.parse(raw));
   } catch { return null; }
 }
 
@@ -168,10 +167,16 @@ export default function App() {
       if (!def || activeTool === 'cityhall') return;
       if (funds < def.cost) { pushToast(`Not enough funds. You need ${money(def.cost)}.`); return; }
       if (def.unlock > population) { pushToast(`This building unlocks at ${def.unlock} residents.`); return; }
-      if (cell.col < 0 || cell.row < 0 || cell.col >= GRID || cell.row >= GRID) return;
-      const neighbours = [[0, 1], [0, -1], [1, 0], [-1, 0]];
-      const hasRoad = def.id === 'road' || def.id === 'park' || neighbours.some(([dx, dy]) => items.some((item) => item.type === 'road' && item.col === cell.col + dx && item.row === cell.row + dy));
-      if (!hasRoad) { pushToast('This building needs road access. Place it beside a road first.'); return; }
+      if (!isInGrid(cell.col, cell.row, GRID)) return;
+      if (def.id === 'road') {
+        if (items.length > 0 && !hasAdjacentRoad(items, cell.col, cell.row)) {
+          pushToast('Place roads beside an existing road.');
+          return;
+        }
+      } else if (!hasAdjacentRoad(items, cell.col, cell.row)) {
+        pushToast('This building needs road access. Place it beside a road first.');
+        return;
+      }
       const newItem = { id: `${def.id}-${uniqueId()}`, type: def.id, col: cell.col, row: cell.row, level: 1 };
       setItems((current) => [...current, newItem]);
       setFunds((current) => current - def.cost);
