@@ -28,3 +28,4 @@ QUICK NOTES
 - Keep the terminal open while the development server is running.
 - Run npm install before the first local start.
 - Run npm run dev to start the game locally.
+- The usual development address is http://localhost:5173.
