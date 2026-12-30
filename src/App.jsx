@@ -278,7 +278,7 @@ export default function App() {
           <div className="day-chip"><span className="sun-symbol">☀</span><div><b>DAY {String(day).padStart(2, '0')}</b><small>SIMULATION</small></div></div>
           <button className="icon-button" title="Load saved city" aria-label="Load saved city" onClick={loadGame}>↥</button>
           <button className="save-button" onClick={saveGame}><span>▣</span> SAVE CITY</button>
-          <button className="icon-button" title="New city" onClick={() => setConfirmReset(true)}>＋</button>
+          <button className="icon-button" title="New city" aria-label="Create a new city" onClick={() => setConfirmReset(true)}>＋</button>
         </div>
       </header>
 
