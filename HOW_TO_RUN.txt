@@ -48,3 +48,4 @@ QUICK NOTES
 - Click SAVE CITY before closing or refreshing the game.
 - Use the load icon to restore the saved city in the current browser.
 - Click the city name in the top bar to rename the city.
+- Left-drag in the 3D view to orbit the camera.
