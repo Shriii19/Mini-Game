@@ -448,10 +448,31 @@ export class CityScene {
       if (!rows.has(road.row)) rows.set(road.row, []);
       rows.get(road.row).push(road.col);
     }
-    const suitable = [...rows.entries()].filter(([, cols]) => cols.length >= 4).sort((a, b) => b[1].length - a[1].length)[0];
+    let suitable = null;
+    for (const [row, cols] of rows) {
+      const sorted = [...new Set(cols)].sort((a, b) => a - b);
+      let runStart = sorted[0];
+      let runEnd = sorted[0];
+      let bestStart = runStart;
+      let bestLength = 1;
+      for (let i = 1; i < sorted.length; i += 1) {
+        if (sorted[i] === runEnd + 1) runEnd = sorted[i];
+        else {
+          runStart = sorted[i];
+          runEnd = sorted[i];
+        }
+        if (runEnd - runStart + 1 > bestLength) {
+          bestStart = runStart;
+          bestLength = runEnd - runStart + 1;
+        }
+      }
+      if (bestLength >= 4 && (!suitable || bestLength > suitable.length)) {
+        suitable = { row, min: bestStart, max: bestStart + bestLength - 1, length: bestLength };
+      }
+    }
     if (!suitable) { this.trafficPath = null; return; }
-    const [row, cols] = suitable;
-    this.trafficPath = { row, min: Math.min(...cols), max: Math.max(...cols) };
+    const { row, min, max } = suitable;
+    this.trafficPath = { row, min, max };
     const carColors = ['#d65c52', '#e8e4d3', '#4e718f', '#e5b65f'];
     for (let i = 0; i < 4; i += 1) {
       const car = new THREE.Group();
