@@ -18,7 +18,7 @@ test('isInGrid rejects coordinates outside the map', () => {
 test('hasAdjacentRoad only matches orthogonal neighbours', () => {
   const items = [{ type: 'road', col: 10, row: 9 }];
   assert.equal(hasAdjacentRoad(items, 10, 10), true);
-  assert.equal(hasAdjacentRoad(items, 9, 9), false);
+  assert.equal(hasAdjacentRoad(items, 9, 8), false);
 });
 
 test('normalizeSave repairs invalid save fields', () => {
