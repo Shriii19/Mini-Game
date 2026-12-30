@@ -65,3 +65,4 @@ QUICK NOTES
 - Monitor electricity and water supply and demand.
 - Track happiness, pollution, healthcare, education and safety.
 - Population milestones unlock additional buildings.
+- Review city events before accepting their budget and happiness effects.
