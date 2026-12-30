@@ -44,3 +44,4 @@ QUICK NOTES
 - Run npm test to execute the automated game-rule tests.
 - Run npm run check for tests followed by a production build.
 - City saves are stored in browser local storage.
+- Saves remain on the browser and device used to create them.
