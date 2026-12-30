@@ -203,7 +203,9 @@ export default function App() {
   const upgradeSelected = () => {
     if (!selectedItem || selectedItem.type === 'road' || selectedItem.type === 'cityhall') return;
     const def = getBuilding(selectedItem.type);
-    const cost = Math.round(def.cost * (0.7 + (selectedItem.level || 1) * 0.5));
+    const currentLevel = selectedItem.level || 1;
+    if (currentLevel >= 5) { pushToast(`${def.name} is already at maximum level.`); return; }
+    const cost = Math.round(def.cost * (0.7 + currentLevel * 0.5));
     if (funds < cost) { pushToast(`Upgrade costs ${money(cost)}.`); return; }
     setFunds((value) => value - cost);
     setItems((current) => current.map((item) => item.id === selectedId ? { ...item, level: (item.level || 1) + 1 } : item));
@@ -379,7 +381,9 @@ export default function App() {
           <div className="selected-top"><span className="building-icon large" style={{ '--building-color': selectedDef.color }}>{selectedDef.icon}</span><div><span className="eyebrow">SELECTED STRUCTURE</span><h3>{selectedDef.name}</h3><small>LEVEL {selectedItem.level || 1} · TILE {selectedItem.col + 1}, {selectedItem.row + 1}</small></div></div>
           <p>{selectedDef.description}</p>
           <div className="selected-stats"><span>Daily upkeep <b>{money(selectedDef.upkeep || 0)}</b></span>{selectedDef.capacity ? <span>Housing <b>{selectedDef.capacity * (selectedItem.level || 1)}</b></span> : null}{selectedDef.jobs ? <span>Jobs <b>{selectedDef.jobs * (selectedItem.level || 1)}</b></span> : null}</div>
-          {selectedItem.type !== 'road' && selectedItem.type !== 'cityhall' && <button className="upgrade-button" onClick={upgradeSelected}>↗ UPGRADE BUILDING <span>{money(Math.round(selectedDef.cost * (0.7 + (selectedItem.level || 1) * 0.5)))}</span></button>}
+          {selectedItem.type !== 'road' && selectedItem.type !== 'cityhall' && ((selectedItem.level || 1) < 5
+            ? <button className="upgrade-button" onClick={upgradeSelected}>↗ UPGRADE BUILDING <span>{money(Math.round(selectedDef.cost * (0.7 + (selectedItem.level || 1) * 0.5)))}</span></button>
+            : <button className="upgrade-button" disabled>✓ MAXIMUM LEVEL <span>LVL 5</span></button>)}
           <button className="demolish-link" onClick={() => setActiveTool('bulldoze')}>⌫ Select bulldoze tool</button>
         </div>}
 
