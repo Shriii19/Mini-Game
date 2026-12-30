@@ -309,7 +309,7 @@ export default function App() {
               <button className={`tool-chip ${activeTool === 'bulldoze' ? 'selected danger-tool' : ''}`} type="button" aria-pressed={activeTool === 'bulldoze'} onClick={() => { setActiveTool('bulldoze'); setSelectedId(null); }}>⌫ Bulldoze</button>
             </div>
             <div className="category-tabs">
-              {CATEGORY_ORDER.map((cat) => <button key={cat} className={activeCategory === cat ? 'active' : ''} onClick={() => setActiveCategory(cat)}>{cat}</button>)}
+              {CATEGORY_ORDER.map((cat) => <button key={cat} type="button" aria-pressed={activeCategory === cat} className={activeCategory === cat ? 'active' : ''} onClick={() => setActiveCategory(cat)}>{cat}</button>)}
             </div>
             <div className="building-list">
               {buildable.map((def) => {
