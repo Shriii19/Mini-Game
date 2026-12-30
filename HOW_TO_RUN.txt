@@ -52,3 +52,4 @@ QUICK NOTES
 - Right-drag in the 3D view to pan the camera.
 - Use the mouse wheel to zoom the camera in or out.
 - Select a building card before clicking an empty tile.
+- Place roads next to existing roads to extend the street network.
