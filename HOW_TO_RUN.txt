@@ -26,3 +26,4 @@ The first npm install needs an internet connection to download React, Vite and T
 
 QUICK NOTES
 - Keep the terminal open while the development server is running.
+- Run npm install before the first local start.
