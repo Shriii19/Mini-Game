@@ -227,7 +227,8 @@ export default function App() {
     setItems(data.items || starterItems); setFunds(data.funds ?? 18000); setPopulation(data.population ?? 0);
     setHappiness(data.happiness ?? 65); setDay(data.day ?? 1); setTaxRate(clamp(data.taxRate ?? 9, 3, 18));
     setCityName(data.cityName || 'New Haven'); setRenamed(data.cityName || 'New Haven');
-    setSelectedId(null); setActiveTool('inspect'); setLastSaved(data.savedAt || null); pushToast('Saved city loaded.');
+    setCityRename(false); setSelectedId(null); setActiveTool('inspect'); setLastSaved(data.savedAt || null);
+    setEvent(null); setLastEventDay(0); pushToast('Saved city loaded.');
   };
 
   const resetGame = () => {
