@@ -378,7 +378,7 @@ export default function App() {
         {hoverCell && activeTool !== 'inspect' && activeTool !== 'bulldoze' && <div className="placement-hint" style={{ left: '50%', top: 'calc(100% - 118px)' }}><b>{selectedBuildDef?.name || 'Build'}</b> · {money(selectedBuildDef?.cost || 0)} <span>Click a tile to place</span></div>}
 
         {selectedItem && selectedDef && <div className="selected-card glass-panel">
-          <button className="close-card" onClick={() => setSelectedId(null)}>×</button>
+          <button className="close-card" type="button" aria-label="Close building details" onClick={() => setSelectedId(null)}>×</button>
           <div className="selected-top"><span className="building-icon large" style={{ '--building-color': selectedDef.color }}>{selectedDef.icon}</span><div><span className="eyebrow">SELECTED STRUCTURE</span><h3>{selectedDef.name}</h3><small>LEVEL {selectedItem.level || 1} · TILE {selectedItem.col + 1}, {selectedItem.row + 1}</small></div></div>
           <p>{selectedDef.description}</p>
           <div className="selected-stats"><span>Daily upkeep <b>{money(selectedDef.upkeep || 0)}</b></span>{selectedDef.capacity ? <span>Housing <b>{selectedDef.capacity * (selectedItem.level || 1)}</b></span> : null}{selectedDef.jobs ? <span>Jobs <b>{selectedDef.jobs * (selectedItem.level || 1)}</b></span> : null}</div>
