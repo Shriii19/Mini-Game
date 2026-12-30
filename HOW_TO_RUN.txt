@@ -38,3 +38,4 @@ QUICK NOTES
 - On Windows, RUN_GAME.bat is the shortest way to start the game.
 - Open the extracted mini-city-build-your-world folder before running commands.
 - Open a VS Code terminal at the project root for manual commands.
+- Run npm run build to create a production build.
