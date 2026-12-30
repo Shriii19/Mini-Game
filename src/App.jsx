@@ -62,6 +62,7 @@ export default function App() {
   const canvasRef = useRef(null);
   const sceneRef = useRef(null);
   const actionsRef = useRef({});
+  const toastTimerRef = useRef(null);
   const [savedState] = useState(() => loadSave());
   const [items, setItems] = useState(savedState?.items || starterItems);
   const [funds, setFunds] = useState(savedState?.funds ?? 18000);
@@ -91,9 +92,11 @@ export default function App() {
 
   const pushToast = useCallback((message) => {
     setToast(message);
-    window.clearTimeout(pushToast.timeout);
-    pushToast.timeout = window.setTimeout(() => setToast(''), 3800);
+    window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToast(''), 3800);
   }, []);
+
+  useEffect(() => () => window.clearTimeout(toastTimerRef.current), []);
 
   useEffect(() => {
     if (!canvasRef.current) return undefined;
