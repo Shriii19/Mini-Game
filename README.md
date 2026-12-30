@@ -44,6 +44,7 @@ npm run preview
 ```bash
 npm test
 npm run build
+npm run check
 ```
 
 Vite writes the production site to the `dist/` folder. You can deploy that folder to a static hosting provider such as Vercel, Netlify or Cloudflare Pages.
