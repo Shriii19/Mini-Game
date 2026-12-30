@@ -29,3 +29,4 @@ QUICK NOTES
 - Run npm install before the first local start.
 - Run npm run dev to start the game locally.
 - The usual development address is http://localhost:5173.
+- Press Ctrl+C in the terminal to stop the server.
