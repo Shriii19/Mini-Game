@@ -491,6 +491,7 @@ export class CityScene {
   animate() {
     if (this.disposed) return;
     this.frame = requestAnimationFrame(() => this.animate());
+    if (document.hidden) return;
     const delta = Math.min(this.clock.getDelta(), 0.04);
     this.elapsed += delta;
     this.setClock((this.elapsed / 42) % 1);
