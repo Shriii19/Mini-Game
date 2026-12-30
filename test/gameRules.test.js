@@ -26,6 +26,7 @@ test('normalizeSave repairs invalid save fields', () => {
     items: [
       { id: 'road-1', type: 'road', col: 1, row: 1, level: 99 },
       { id: 'road-2', type: 'road', col: 1, row: 1 },
+      { id: 'road-1', type: 'road', col: 2, row: 2 },
       { id: 'bad-1', type: 'road', col: 22, row: 1 },
       null,
     ],

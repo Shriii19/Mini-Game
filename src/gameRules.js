@@ -21,6 +21,7 @@ export function normalizeSave(data) {
   if (!data || !Array.isArray(data.items)) return null;
 
   const occupied = new Set();
+  const ids = new Set();
   const items = data.items.filter((item) =>
     item
     && typeof item.id === 'string'
@@ -33,8 +34,9 @@ export function normalizeSave(data) {
     && item.row < 22
   ).filter((item) => {
     const key = `${item.col}:${item.row}`;
-    if (occupied.has(key)) return false;
+    if (occupied.has(key) || ids.has(item.id)) return false;
     occupied.add(key);
+    ids.add(item.id);
     return true;
   }).map((item) => ({
     ...item,
