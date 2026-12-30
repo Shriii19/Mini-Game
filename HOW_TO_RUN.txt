@@ -23,3 +23,6 @@ The deployable static site is created in the dist folder.
 
 NOTE
 The first npm install needs an internet connection to download React, Vite and Three.js. Game saves stay in the same browser on the same device; click SAVE CITY before closing the game.
+
+QUICK NOTES
+- Keep the terminal open while the development server is running.
