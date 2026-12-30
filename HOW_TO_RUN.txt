@@ -54,3 +54,4 @@ QUICK NOTES
 - Select a building card before clicking an empty tile.
 - Place roads next to existing roads to extend the street network.
 - Most buildings need to be placed next to a road.
+- Use the arrow or crosshair tool to inspect a structure.
