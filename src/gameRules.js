@@ -38,7 +38,7 @@ export function normalizeSave(data) {
     return true;
   }).map((item) => ({
     ...item,
-    level: Number.isInteger(item.level) && item.level > 0 ? item.level : 1,
+    level: Number.isInteger(item.level) ? clamp(item.level, 1, 5) : 1,
   }));
 
   return {
