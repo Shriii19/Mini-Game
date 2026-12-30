@@ -226,6 +226,10 @@ button { cursor: pointer; }
 .goal-track span { background: #88c99f; }
 .goal-count { color: #92aaa1; font: 500 8px Consolas; }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
 @media (max-width: 1050px) {
   .metric { padding: 0 9px; gap: 7px; }
   .metric-icon { width: 27px; height: 27px; flex-basis: 27px; }
