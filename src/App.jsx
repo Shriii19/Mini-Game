@@ -222,13 +222,14 @@ export default function App() {
     const data = loadSave();
     if (!data) { pushToast('No saved city was found on this device.'); return; }
     setItems(data.items || starterItems); setFunds(data.funds ?? 18000); setPopulation(data.population ?? 0);
-    setHappiness(data.happiness ?? 65); setDay(data.day ?? 1); setTaxRate(data.taxRate ?? 9); setCityName(data.cityName || 'New Haven');
+    setHappiness(data.happiness ?? 65); setDay(data.day ?? 1); setTaxRate(clamp(data.taxRate ?? 9, 3, 18));
+    setCityName(data.cityName || 'New Haven'); setRenamed(data.cityName || 'New Haven');
     setSelectedId(null); setActiveTool('inspect'); setLastSaved(data.savedAt || null); pushToast('Saved city loaded.');
   };
 
   const resetGame = () => {
     setItems(starterItems); setFunds(18000); setPopulation(0); setHappiness(65); setDay(1); setTaxRate(9); setLastEventDay(0);
-    setCityName('New Haven'); setSelectedId(null); setActiveTool('inspect'); setEvent(null); setConfirmReset(false);
+    setCityName('New Haven'); setRenamed('New Haven'); setCityRename(false); setSelectedId(null); setActiveTool('inspect'); setEvent(null); setConfirmReset(false);
     pushToast('A new city is ready.');
   };
 
