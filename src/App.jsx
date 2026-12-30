@@ -24,11 +24,11 @@ function calculateMetrics(items, population, taxRate) {
   const buildings = items.filter((item) => item.type !== 'road');
   const housing = sum(buildings, (item) => (getBuilding(item.type)?.capacity || 0) * (item.level || 1));
   const jobs = sum(buildings, (item) => (getBuilding(item.type)?.jobs || 0) * (item.level || 1));
-  const powerSupply = 800 + sum(buildings, (item) => getBuilding(item.type)?.powerSupply || 0);
-  const waterSupply = 800 + sum(buildings, (item) => getBuilding(item.type)?.waterSupply || 0);
-  const powerDemand = 65 + population * 0.72 + sum(buildings, (item) => getBuilding(item.type)?.power || 0);
-  const waterDemand = 55 + population * 0.58 + sum(buildings, (item) => getBuilding(item.type)?.water || 0);
-  const pollution = Math.max(0, sum(buildings, (item) => getBuilding(item.type)?.pollution || 0) - sum(buildings, (item) => getBuilding(item.type)?.pollutionReduction || 0));
+  const powerSupply = 800 + sum(buildings, (item) => (getBuilding(item.type)?.powerSupply || 0) * (item.level || 1));
+  const waterSupply = 800 + sum(buildings, (item) => (getBuilding(item.type)?.waterSupply || 0) * (item.level || 1));
+  const powerDemand = 65 + population * 0.72 + sum(buildings, (item) => (getBuilding(item.type)?.power || 0) * (item.level || 1));
+  const waterDemand = 55 + population * 0.58 + sum(buildings, (item) => (getBuilding(item.type)?.water || 0) * (item.level || 1));
+  const pollution = Math.max(0, sum(buildings, (item) => (getBuilding(item.type)?.pollution || 0) * (item.level || 1)) - sum(buildings, (item) => (getBuilding(item.type)?.pollutionReduction || 0) * (item.level || 1)));
   const parks = buildings.filter((item) => item.type === 'park').length;
   const health = buildings.filter((item) => item.type === 'clinic').length;
   const education = buildings.filter((item) => item.type === 'school').length;
@@ -36,8 +36,8 @@ function calculateMetrics(items, population, taxRate) {
   const serviceScore = Math.min(18, health * 5 + education * 3 + safety * 2);
   const happiness = clamp(Math.round(65 + parks * 4 + serviceScore - pollution * 0.55 - Math.max(0, taxRate - 9) * 2 - (powerDemand > powerSupply ? 18 : 0) - (waterDemand > waterSupply ? 18 : 0) - (population > jobs * 1.8 && population > 30 ? 6 : 0)), 0, 100);
   const roadCount = items.filter((item) => item.type === 'road').length;
-  const commercialRevenue = sum(buildings, (item) => getBuilding(item.type)?.revenue || 0);
-  const upkeep = sum(items, (item) => getBuilding(item.type)?.upkeep || 0);
+  const commercialRevenue = sum(buildings, (item) => (getBuilding(item.type)?.revenue || 0) * (item.level || 1));
+  const upkeep = sum(items, (item) => (getBuilding(item.type)?.upkeep || 0) * (item.level || 1));
   const dailyIncome = Math.round(45 + population * (taxRate / 100) * 9 + commercialRevenue * Math.min(1, population / 25));
   const dailyExpenses = Math.round(40 + upkeep + (powerDemand > powerSupply ? 45 : 0) + (waterDemand > waterSupply ? 35 : 0));
   const net = dailyIncome - dailyExpenses;
