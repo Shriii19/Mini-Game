@@ -150,7 +150,7 @@ export default function App() {
       if (activeTool === 'bulldoze') {
         if (!existing) return;
         if (existing.type === 'cityhall') { pushToast('City hall is the heart of your city and cannot be demolished.'); return; }
-        const refund = Math.round((getBuilding(existing.type)?.cost || 0) * 0.45);
+        const refund = Math.round((getBuilding(existing.type)?.cost || 0) * (existing.level || 1) * 0.45);
         setItems((current) => current.filter((item) => item.id !== existing.id));
         setFunds((current) => current + refund);
         setSelectedId(null);
