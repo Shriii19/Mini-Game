@@ -167,6 +167,9 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .time-title { color: #849a9c; font: 500 7px Consolas; letter-spacing: .7px; padding: 0 6px 0 2px; }
 .time-controls button { width: 27px; height: 25px; border: 1px solid transparent; border-radius: 5px; background: rgba(255,255,255,.035); color: #9aafb0; font-size: 9px; }
 .time-controls button.active { color: #d1ead7; background: rgba(128,194,150,.16); border-color: rgba(151,209,168,.25); }
+.time-controls button { transition: background .15s ease, color .15s ease, transform .15s ease; }
+.time-controls button:hover { color: #c7ddd0; background: rgba(255,255,255,.07); }
+.time-controls button:active { transform: scale(.92); }
 .bottom-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 31px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: rgba(8,17,25,.94); border-top: 1px solid rgba(255,255,255,.07); color: #71868c; font: 500 7px Consolas; letter-spacing: .8px; z-index: 5; }
 .bottom-bar span:first-child { display: flex; align-items: center; gap: 7px; }
 .bottom-bar b { color: #a9c8b2; font-weight: 500; }
