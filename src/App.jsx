@@ -203,6 +203,7 @@ export default function App() {
   const upgradeSelected = () => {
     if (!selectedItem || selectedItem.type === 'road' || selectedItem.type === 'cityhall') return;
     const def = getBuilding(selectedItem.type);
+    if (!def) { pushToast('This building is no longer available.'); setSelectedId(null); return; }
     const currentLevel = selectedItem.level || 1;
     if (currentLevel >= 5) { pushToast(`${def.name} is already at maximum level.`); return; }
     const cost = Math.round(def.cost * (0.7 + currentLevel * 0.5));
