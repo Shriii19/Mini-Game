@@ -276,6 +276,8 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .goal-card { display: flex; align-items: center; gap: 10px; padding: 12px 8px; border-bottom: 1px solid rgba(255,255,255,.07); }
 .goal-icon { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border-radius: 8px; background: rgba(255,255,255,.055); color: #adc1b6; font: 600 9px Consolas; }
 .goal-card.complete .goal-icon { color: #1d3b2e; background: #a5d5b4; font-size: 14px; }
+.goal-card { transition: background .15s ease, border-color .15s ease; }
+.goal-card:hover { background: rgba(255,255,255,.018); }
 .goal-copy { flex: 1; min-width: 0; }
 .goal-copy b { color: #d6e4dc; display: block; font-size: 10px; }
 .goal-copy small { color: #82969a; display: block; font-size: 8px; margin: 3px 0 7px; }
