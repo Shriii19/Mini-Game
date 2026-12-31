@@ -93,3 +93,7 @@ mini-city-build-your-world/
 This is a substantial playable foundation, not yet a commercial-scale city simulator. Citizens are represented through aggregate population and growth numbers rather than individual pathfinding agents. Traffic is currently a visual simulation on a suitable straight road; advanced route finding, zoning, save slots/cloud sync, multiplayer, detailed disaster simulation, audio, and mobile touch controls are future expansion work.
 
 The game does not require an API key, external database, or paid asset pack. Building models are generated from Three.js geometry at runtime.
+
+## Additional usage notes
+
+- Browser compatibility: use a current version of Chrome or Edge for the recommended WebGL experience.
