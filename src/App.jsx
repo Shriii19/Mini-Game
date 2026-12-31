@@ -273,6 +273,7 @@ export default function App() {
 
   return (
     <div className="game-shell">
+      <a className="skip-link" href="#city-game">Skip to city game</a>
       <canvas className="city-canvas" ref={canvasRef} aria-label="3D city building world" tabIndex={0} />
       <div className="world-vignette" />
 
@@ -306,7 +307,7 @@ export default function App() {
         <Metric label="WATER" value={`${metrics.waterSupply.toLocaleString()}`} icon="◉" detail={`${metrics.waterDemand.toLocaleString()} demand`} bar={metrics.waterDemand / Math.max(1, metrics.waterSupply)} tone="water" />
       </section>
 
-      <main className="game-layout">
+      <main className="game-layout" id="city-game" tabIndex={-1}>
         <aside className="left-rail glass-panel">
           <div className="rail-heading">CITY OFFICE</div>
           <button className={`rail-button ${activePanel === 'build' ? 'active' : ''}`} type="button" aria-pressed={activePanel === 'build'} onClick={() => setActivePanel('build')}><span>▦</span><b>Build</b><small>Construct</small></button>
