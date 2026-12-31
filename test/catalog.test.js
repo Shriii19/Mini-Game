@@ -37,3 +37,8 @@ test('city hall is a free starter building', () => {
   assert.equal(cityHall.cost, 0);
   assert.equal(cityHall.unlock, 0);
 });
+test('road has no utility demand', () => {
+  const road = getBuilding('road');
+  assert.equal(road.power, 0);
+  assert.equal(road.water, 0);
+});
