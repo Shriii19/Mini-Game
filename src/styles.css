@@ -54,6 +54,9 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .icon-button:active { transform: scale(.94); }
 .save-button { height: 34px; border: 1px solid rgba(155,208,179,.28); border-radius: 8px; background: linear-gradient(135deg, #b7ddc3, #82bca0); color: #18332a; padding: 0 13px; font: 800 9px Consolas; letter-spacing: .8px; box-shadow: 0 4px 14px rgba(109,176,139,.16); }
 .save-button span { font-size: 12px; margin-right: 6px; }
+.save-button { transition: filter .15s ease, transform .15s ease, box-shadow .15s ease; }
+.save-button:hover { filter: brightness(1.06); box-shadow: 0 6px 18px rgba(109,176,139,.24); transform: translateY(-1px); }
+.save-button:active { transform: translateY(0) scale(.98); }
 .metrics-bar { height: 83px; display: flex; align-items: center; padding: 0 24px; background: rgba(12,23,33,.9); border-bottom: 1px solid rgba(255,255,255,.07); position: relative; z-index: 4; }
 .metric { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0 17px; height: 48px; border-right: 1px solid rgba(255,255,255,.08); }
 .metric:first-child { padding-left: 0; }
