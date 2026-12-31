@@ -154,3 +154,7 @@ test('normalizeSave clamps low tax rates to three percent', () => {
   const saved = normalizeSave({ items: [], taxRate: -20 });
   assert.equal(saved.taxRate, 3);
 });
+test('normalizeSave clamps low happiness to zero', () => {
+  const saved = normalizeSave({ items: [], happiness: -12 });
+  assert.equal(saved.happiness, 0);
+});
