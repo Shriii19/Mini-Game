@@ -100,3 +100,4 @@ The game does not require an API key, external database, or paid asset pack. Bui
 - Hardware acceleration: enable WebGL and hardware acceleration in the browser if the 3D scene fails to render.
 - Dependency setup: the first `npm install` requires internet access so npm can download React, Vite, Three.js and their dependencies.
 - Save availability: cities are saved locally in browser storage and are not synchronized across browsers or devices.
+- City naming: rename the city at any time by selecting its name in the top bar.
