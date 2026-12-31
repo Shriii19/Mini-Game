@@ -267,7 +267,7 @@ export default function App() {
         </div>
         <div className="city-title-wrap">
           {cityRename ? (
-            <form className="rename-form" onSubmit={(e) => { e.preventDefault(); setCityName(renamed.trim() || 'New Haven'); setCityRename(false); }}>
+            <form className="rename-form" onSubmit={(e) => { e.preventDefault(); const nextName = renamed.trim().replace(/\s+/g, ' ').slice(0, 22); setCityName(nextName || 'New Haven'); setCityRename(false); }}>
               <input value={renamed} onChange={(e) => setRenamed(e.target.value)} maxLength={22} autoFocus />
               <button className="tiny-confirm" type="submit">Save</button>
             </form>
