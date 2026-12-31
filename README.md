@@ -55,6 +55,8 @@ Run `npm run deploy:check` before publishing. The repository includes Vercel and
 
 For Vercel, import the repository and keep the detected Vite build settings. `vercel.json` supplies the build and SPA routing configuration.
 
+For Netlify, import the repository and use the included `netlify.toml` defaults for the build command and `dist/` publish directory.
+
 ## How to play
 
 - **Build menu:** Choose a building category, then click a building card.
