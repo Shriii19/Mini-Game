@@ -170,3 +170,7 @@ test('normalizeSave rejects negative saved coordinates', () => {
   const saved = normalizeSave({ items: [{ id: 'road-1', type: 'road', col: -1, row: 3 }] });
   assert.equal(saved.items.length, 0);
 });
+test('normalizeSave rejects fractional saved coordinates', () => {
+  const saved = normalizeSave({ items: [{ id: 'road-1', type: 'road', col: 1.5, row: 3 }] });
+  assert.equal(saved.items.length, 0);
+});
