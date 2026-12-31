@@ -98,3 +98,4 @@ The game does not require an API key, external database, or paid asset pack. Bui
 
 - Browser compatibility: use a current version of Chrome or Edge for the recommended WebGL experience.
 - Hardware acceleration: enable WebGL and hardware acceleration in the browser if the 3D scene fails to render.
+- Dependency setup: the first `npm install` requires internet access so npm can download React, Vite, Three.js and their dependencies.
