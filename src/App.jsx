@@ -318,7 +318,7 @@ export default function App() {
           <div className="rail-bottom"><span className="online-dot" /> SIMULATION LIVE</div>
         </aside>
 
-        <section className="side-panel glass-panel">
+        <section className="side-panel glass-panel" aria-label={`${activePanel[0].toUpperCase()}${activePanel.slice(1)} panel`}>
           {activePanel === 'build' && <>
             <div className="panel-heading"><div><span className="eyebrow">CITY DEVELOPMENT</span><h2>Build menu</h2></div><span className="count-pill">{metrics.buildings} BUILT</span></div>
             <div className="tool-row">
