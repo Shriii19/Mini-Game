@@ -105,3 +105,11 @@ test('normalizeSave rejects unknown building types', () => {
   ] });
   assert.equal(saved.items.length, 0);
 });
+test('normalizeSave rejects non-finite numeric fields', () => {
+  const saved = normalizeSave({ items: [], funds: Infinity, population: Infinity, happiness: NaN, day: -Infinity, taxRate: NaN });
+  assert.equal(saved.funds, 18000);
+  assert.equal(saved.population, 0);
+  assert.equal(saved.happiness, 65);
+  assert.equal(saved.day, 1);
+  assert.equal(saved.taxRate, 9);
+});
