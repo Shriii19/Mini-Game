@@ -231,6 +231,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .progress-line b { color: #d8e9dc; font: 600 9px Consolas; }
 .progress-track, .goal-track { display: block; height: 5px; border-radius: 5px; background: rgba(255,255,255,.08); overflow: hidden; }
 .progress-track em, .goal-track span { display: block; height: 100%; border-radius: inherit; background: #83c49d; }
+.progress-track em, .goal-track span { transition: width .35s ease; }
 .progress-track.gold em { background: #d9bb75; }
 .progress-track.blue em { background: #7dbcd3; }
 .info-note { padding: 10px 11px; margin-top: auto; border: 1px solid rgba(136,179,159,.16); border-radius: 8px; background: rgba(107,160,129,.07); color: #91aaa1; font-size: 8px; line-height: 1.6; }
