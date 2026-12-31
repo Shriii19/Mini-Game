@@ -27,6 +27,12 @@ export function hasAdjacentRoad(items, col, row) {
   );
 }
 
+const KNOWN_BUILDING_TYPES = new Set([
+  'cityhall', 'road', 'house', 'apartment', 'tower', 'shop', 'market', 'office',
+  'factory', 'school', 'clinic', 'police', 'fire', 'park', 'stadium', 'power',
+  'solar', 'water', 'recycling',
+]);
+
 export function normalizeSave(data) {
   if (!data || !Array.isArray(data.items)) return null;
 
@@ -38,6 +44,7 @@ export function normalizeSave(data) {
     && item.id.trim().length > 0
     && typeof item.type === 'string'
     && item.type.trim().length > 0
+    && KNOWN_BUILDING_TYPES.has(item.type.trim())
     && Number.isInteger(item.col)
     && Number.isInteger(item.row)
     && item.col >= 0

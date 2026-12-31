@@ -99,3 +99,9 @@ test('normalizeSave detects duplicate ids after trimming', () => {
   ] });
   assert.equal(saved.items.length, 1);
 });
+test('normalizeSave rejects unknown building types', () => {
+  const saved = normalizeSave({ items: [
+    { id: 'alien-1', type: 'alien-building', col: 1, row: 1 },
+  ] });
+  assert.equal(saved.items.length, 0);
+});
