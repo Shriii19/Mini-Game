@@ -285,7 +285,7 @@ export default function App() {
         <div className="city-title-wrap">
           {cityRename ? (
             <form className="rename-form" onSubmit={(e) => { e.preventDefault(); const nextName = renamed.trim().replace(/\s+/g, ' ').slice(0, 22); setCityName(nextName || 'New Haven'); setCityRename(false); }}>
-              <input value={renamed} onChange={(e) => setRenamed(e.target.value.replace(/\s+/g, ' ').slice(0, 22))} maxLength={22} autoFocus />
+              <input value={renamed} aria-label="City name" onChange={(e) => setRenamed(e.target.value.replace(/\s+/g, ' ').slice(0, 22))} maxLength={22} autoFocus />
               <button className="tiny-confirm" type="submit">Save</button>
             </form>
           ) : <button className="city-name-button" type="button" aria-label={`Rename ${cityName}`} onClick={() => { setRenamed(cityName); setCityRename(true); }}>{cityName} <span>✎</span></button>}
