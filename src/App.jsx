@@ -261,12 +261,12 @@ export default function App() {
     setEvent(null);
   };
 
-  const progressGoals = [
+  const progressGoals = useMemo(() => [
     { title: 'Welcome residents', detail: 'Reach 25 residents', done: population >= 25, progress: Math.min(population, 25), total: 25 },
     { title: 'Open for business', detail: 'Build 2 commercial buildings', done: items.filter((i) => ['shop', 'market', 'office'].includes(i.type)).length >= 2, progress: items.filter((i) => ['shop', 'market', 'office'].includes(i.type)).length, total: 2 },
     { title: 'Keep the lights on', detail: 'Build a power station or solar farm', done: items.some((i) => ['power', 'solar'].includes(i.type)), progress: items.some((i) => ['power', 'solar'].includes(i.type)) ? 1 : 0, total: 1 },
     { title: 'A greener place', detail: 'Build 3 parks or recycling centres', done: items.filter((i) => ['park', 'recycling'].includes(i.type)).length >= 3, progress: items.filter((i) => ['park', 'recycling'].includes(i.type)).length, total: 3 },
-  ];
+  ], [items, population]);
 
   const selectedBuildDef = getBuilding(activeTool);
   const formatSaved = lastSaved ? new Date(lastSaved).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not saved yet';
