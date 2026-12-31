@@ -223,6 +223,8 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .report-tile > span { color: #a4c9ae; grid-row: span 2; font-size: 14px; }
 .report-tile b { font: 700 16px 'Segoe UI'; }
 .report-tile small { color: #85999e; font-size: 8px; }
+.report-tile { transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+.report-tile:hover { background: rgba(255,255,255,.055); border-color: rgba(255,255,255,.14); transform: translateY(-1px); }
 .section-label { color: #8aa79a; font: 500 8px Consolas; letter-spacing: 1px; margin: 17px 0 12px; }
 .progress-line { margin-bottom: 12px; }
 .progress-line > div { display: flex; justify-content: space-between; color: #a8b8b5; font-size: 9px; margin-bottom: 6px; }
