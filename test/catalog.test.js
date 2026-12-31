@@ -24,3 +24,7 @@ test('catalog building unlock thresholds are valid', () => {
     assert.equal(building.unlock >= 0, true, building.id);
   }
 });
+test('catalog category order is unique', () => {
+  assert.equal(CATEGORY_ORDER.includes('All'), true);
+  assert.equal(new Set(CATEGORY_ORDER).size, CATEGORY_ORDER.length);
+});
