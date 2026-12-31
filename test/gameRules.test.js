@@ -150,3 +150,7 @@ test('normalizeSave preserves valid ISO save timestamps', () => {
   const saved = normalizeSave({ items: [], savedAt: timestamp });
   assert.equal(saved.savedAt, timestamp);
 });
+test('normalizeSave clamps low tax rates to three percent', () => {
+  const saved = normalizeSave({ items: [], taxRate: -20 });
+  assert.equal(saved.taxRate, 3);
+});
