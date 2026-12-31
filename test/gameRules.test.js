@@ -145,3 +145,8 @@ test('normalizeSave truncates overly long city names', () => {
   const saved = normalizeSave({ items: [], cityName: 'A'.repeat(30) });
   assert.equal(saved.cityName.length, 22);
 });
+test('normalizeSave preserves valid ISO save timestamps', () => {
+  const timestamp = '2026-12-31T10:00:00.000Z';
+  const saved = normalizeSave({ items: [], savedAt: timestamp });
+  assert.equal(saved.savedAt, timestamp);
+});
