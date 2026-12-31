@@ -97,3 +97,4 @@ The game does not require an API key, external database, or paid asset pack. Bui
 ## Additional usage notes
 
 - Browser compatibility: use a current version of Chrome or Edge for the recommended WebGL experience.
+- Hardware acceleration: enable WebGL and hardware acceleration in the browser if the 3D scene fails to render.
