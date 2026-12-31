@@ -331,7 +331,7 @@ export default function App() {
             <div className="building-list">
               {buildable.map((def) => {
                 const locked = def.unlock > population;
-                return <button key={def.id} className={`building-card ${activeTool === def.id ? 'chosen' : ''} ${locked ? 'locked' : ''}`} onClick={() => chooseBuild(def.id)}>
+                return <button key={def.id} className={`building-card ${activeTool === def.id ? 'chosen' : ''} ${locked ? 'locked' : ''}`} aria-label={`${def.name}${locked ? `, unlocks at ${def.unlock} residents` : `, costs ${money(def.cost)}`}`} onClick={() => chooseBuild(def.id)}>
                   <span className="building-icon" style={{ '--building-color': def.color }}>{def.icon}</span>
                   <span className="building-copy"><b>{def.name}</b><small>{def.description}</small><em>{locked ? `Unlock at ${def.unlock} residents` : `${money(def.cost)} · ${money(def.upkeep)}/day upkeep`}</em></span>
                   <span className="card-plus">{locked ? '⌑' : activeTool === def.id ? '●' : '+'}</span>
