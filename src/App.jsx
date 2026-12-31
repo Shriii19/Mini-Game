@@ -233,6 +233,7 @@ export default function App() {
     setHappiness(data.happiness ?? 65); setDay(data.day ?? 1); setTaxRate(clamp(data.taxRate ?? 9, 3, 18));
     setCityName(data.cityName || 'New Haven'); setRenamed(data.cityName || 'New Haven');
     setCityRename(false); setSelectedId(null); setActiveTool('inspect'); setHoverCell(null); setSpeed(1); setLastSaved(data.savedAt || null);
+    setActivePanel('build'); setActiveCategory('All');
     setEvent(null); setLastEventDay(0); pushToast('Saved city loaded.');
   };
 
