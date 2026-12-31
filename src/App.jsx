@@ -213,9 +213,11 @@ export default function App() {
   };
 
   const saveGame = () => {
-    const data = { items, funds, population, happiness, day, taxRate, cityName, savedAt: new Date().toISOString() };
+    const normalizedName = cityName.trim().replace(/\s+/g, ' ').slice(0, 22) || 'New Haven';
+    const data = { items, funds, population, happiness, day, taxRate, cityName: normalizedName, savedAt: new Date().toISOString() };
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+      setCityName(normalizedName);
       setLastSaved(data.savedAt);
       pushToast('City saved on this device.');
     } catch { pushToast('Save failed. Your browser storage may be full.'); }
