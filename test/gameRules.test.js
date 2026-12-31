@@ -126,3 +126,7 @@ test('normalizeSave rejects non-finite numeric fields', () => {
   assert.equal(saved.day, 1);
   assert.equal(saved.taxRate, 9);
 });
+test('normalizeSave rejects null or missing save data', () => {
+  assert.equal(normalizeSave(null), null);
+  assert.equal(normalizeSave({}), null);
+});
