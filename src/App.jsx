@@ -325,7 +325,7 @@ export default function App() {
               <button className={`tool-chip ${activeTool === 'inspect' ? 'selected' : ''}`} type="button" aria-pressed={activeTool === 'inspect'} onClick={() => setActiveTool('inspect')}>⌖ Inspect</button>
               <button className={`tool-chip ${activeTool === 'bulldoze' ? 'selected danger-tool' : ''}`} type="button" aria-pressed={activeTool === 'bulldoze'} onClick={() => { setActiveTool('bulldoze'); setSelectedId(null); }}>⌫ Bulldoze</button>
             </div>
-            <div className="category-tabs">
+            <div className="category-tabs" role="group" aria-label="Building categories">
               {CATEGORY_ORDER.map((cat) => <button key={cat} type="button" aria-pressed={activeCategory === cat} className={activeCategory === cat ? 'active' : ''} onClick={() => setActiveCategory(cat)}>{cat}</button>)}
             </div>
             <div className="building-list">
