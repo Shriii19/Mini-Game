@@ -62,3 +62,7 @@ test('normalizeSave repairs invalid save fields', () => {
   assert.equal(saved.taxRate, 18);
   assert.equal(saved.savedAt, null);
 });
+test('normalizeSave rounds fractional treasury funds', () => {
+  const saved = normalizeSave({ items: [], funds: 1234.6 });
+  assert.equal(saved.funds, 1235);
+});
