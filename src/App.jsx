@@ -269,7 +269,9 @@ export default function App() {
   ], [items, population]);
 
   const selectedBuildDef = getBuilding(activeTool);
-  const formatSaved = lastSaved ? new Date(lastSaved).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not saved yet';
+  const formatSaved = useMemo(() => lastSaved
+    ? new Date(lastSaved).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    : 'Not saved yet', [lastSaved]);
 
   return (
     <div className="game-shell">
