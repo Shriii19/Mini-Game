@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CityScene } from './game/CityScene.js';
 import { CATALOG, CATEGORY_ORDER, getBuilding } from './game/catalog.js';
 import { clamp as clampValue, hasAdjacentRoad, isInGrid, normalizeSave } from './gameRules.js';
