@@ -66,3 +66,7 @@ test('normalizeSave rounds fractional treasury funds', () => {
   const saved = normalizeSave({ items: [], funds: 1234.6 });
   assert.equal(saved.funds, 1235);
 });
+test('normalizeSave rounds happiness to a whole percentage', () => {
+  const saved = normalizeSave({ items: [], happiness: 72.6 });
+  assert.equal(saved.happiness, 73);
+});
