@@ -308,7 +308,7 @@ export default function App() {
       </section>
 
       <main className="game-layout" id="city-game" tabIndex={-1}>
-        <aside className="left-rail glass-panel">
+        <aside className="left-rail glass-panel" aria-label="City office navigation">
           <div className="rail-heading">CITY OFFICE</div>
           <button className={`rail-button ${activePanel === 'build' ? 'active' : ''}`} type="button" aria-pressed={activePanel === 'build'} onClick={() => setActivePanel('build')}><span>▦</span><b>Build</b><small>Construct</small></button>
           <button className={`rail-button ${activePanel === 'overview' ? 'active' : ''}`} type="button" aria-pressed={activePanel === 'overview'} onClick={() => setActivePanel('overview')}><span>◫</span><b>Overview</b><small>City report</small></button>
