@@ -217,7 +217,16 @@ export default function App() {
 
   const saveGame = () => {
     const normalizedName = cityName.trim().replace(/\s+/g, ' ').slice(0, 22) || 'New Haven';
-    const data = { items, funds, population, happiness, day, taxRate, cityName: normalizedName, savedAt: new Date().toISOString() };
+    const data = {
+      items,
+      funds: Math.max(0, Math.round(Number.isFinite(funds) ? funds : 0)),
+      population: Math.max(0, Math.round(Number.isFinite(population) ? population : 0)),
+      happiness: clamp(Math.round(Number.isFinite(happiness) ? happiness : 65), 0, 100),
+      day: Math.max(1, Math.round(Number.isFinite(day) ? day : 1)),
+      taxRate: clamp(Math.round(Number.isFinite(taxRate) ? taxRate : 9), 3, 18),
+      cityName: normalizedName,
+      savedAt: new Date().toISOString(),
+    };
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify(data));
       setCityName(normalizedName);
