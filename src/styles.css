@@ -102,6 +102,9 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .tool-row { display: flex; gap: 7px; padding: 12px 0 10px; flex-shrink: 0; }
 .tool-chip { border: 1px solid rgba(197,216,207,.13); background: rgba(255,255,255,.035); color: #9aacb2; border-radius: 7px; padding: 7px 10px; font: 600 9px Consolas; }
 .tool-chip.selected { color: #c7e7d1; border-color: rgba(150,207,171,.32); background: rgba(114,174,137,.14); }
+.tool-chip { transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+.tool-chip:hover { border-color: rgba(197,216,207,.28); background: rgba(255,255,255,.06); }
+.tool-chip:active { transform: scale(.96); }
 .tool-chip.danger-tool { color: #f1aaa1; border-color: rgba(229,139,130,.25); background: rgba(229,139,130,.1); }
 .category-tabs { display: flex; gap: 5px; padding: 2px 0 11px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
 .category-tabs::-webkit-scrollbar { display: none; }
