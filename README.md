@@ -105,3 +105,4 @@ The game does not require an API key, external database, or paid asset pack. Bui
 - Road planning: extend the street network with roads placed next to existing roads.
 - Tax strategy: adjust the tax rate carefully because it affects both city revenue and resident happiness.
 - Utility planning: monitor electricity and water capacity before expanding residential or commercial areas.
+- Public services: build schools, clinics, parks and safety stations to support population wellbeing.
