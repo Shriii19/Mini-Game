@@ -110,3 +110,4 @@ The game does not require an API key, external database, or paid asset pack. Bui
 - Event decisions: review each city event's budget and happiness effects before accepting or declining it.
 - Upgrade planning: inspect eligible structures to determine whether an upgrade will benefit the current city budget.
 - Bulldoze planning: reserve funds when removing structures because the tool returns only a partial construction refund.
+- Troubleshooting: if the game does not start, verify that Node.js is installed and that `npm install` completed successfully.
