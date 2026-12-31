@@ -103,3 +103,4 @@ The game does not require an API key, external database, or paid asset pack. Bui
 - City naming: rename the city at any time by selecting its name in the top bar.
 - Simulation pause: use the simulation controls to stop time while planning construction or reviewing city conditions.
 - Road planning: extend the street network with roads placed next to existing roads.
+- Tax strategy: adjust the tax rate carefully because it affects both city revenue and resident happiness.
