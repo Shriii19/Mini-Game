@@ -17,8 +17,12 @@ export function isInGrid(col, row, gridSize) {
 }
 
 export function hasAdjacentRoad(items, col, row) {
+  if (!Array.isArray(items) || !Number.isInteger(col) || !Number.isInteger(row)) return false;
   return items.some((item) =>
-    item.type === 'road'
+    item
+    && item.type === 'road'
+    && Number.isInteger(item.col)
+    && Number.isInteger(item.row)
     && Math.abs(item.col - col) + Math.abs(item.row - row) === 1
   );
 }

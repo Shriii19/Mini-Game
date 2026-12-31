@@ -30,6 +30,11 @@ test('hasAdjacentRoad only matches orthogonal neighbours', () => {
   assert.equal(hasAdjacentRoad(items, 10, 10), true);
   assert.equal(hasAdjacentRoad(items, 9, 8), false);
 });
+test('hasAdjacentRoad safely rejects malformed inputs', () => {
+  assert.equal(hasAdjacentRoad(null, 10, 10), false);
+  assert.equal(hasAdjacentRoad([null, { type: 'road', col: '10', row: 9 }], 10, 10), false);
+  assert.equal(hasAdjacentRoad([{ type: 'road', col: 10, row: 9 }], 10.5, 10), false);
+});
 
 test('normalizeSave repairs invalid save fields', () => {
   const saved = normalizeSave({
