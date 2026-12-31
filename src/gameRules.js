@@ -1,5 +1,9 @@
-export const clamp = (value, minimum, maximum) =>
-  Math.max(minimum, Math.min(maximum, value));
+export const clamp = (value, minimum, maximum) => {
+  if (!Number.isFinite(value)) return minimum;
+  if (!Number.isFinite(minimum) || !Number.isFinite(maximum)) return minimum;
+  if (minimum > maximum) [minimum, maximum] = [maximum, minimum];
+  return Math.max(minimum, Math.min(maximum, value));
+};
 
 export function isInGrid(col, row, gridSize) {
   return Number.isInteger(col)

@@ -7,6 +7,11 @@ test('clamp keeps values within a range', () => {
   assert.equal(clamp(12, 0, 10), 10);
   assert.equal(clamp(4, 0, 10), 4);
 });
+test('clamp handles non-finite values and reversed bounds', () => {
+  assert.equal(clamp(Number.NaN, 0, 10), 0);
+  assert.equal(clamp(12, 10, 0), 10);
+  assert.equal(clamp(12, 0, Number.NaN), 0);
+});
 
 test('isInGrid rejects coordinates outside the map', () => {
   assert.equal(isInGrid(0, 21, 22), true);
