@@ -159,6 +159,9 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .upgrade-button { display: flex; width: 100%; justify-content: space-between; margin-top: 11px; padding: 9px 10px; border: 1px solid rgba(164,213,177,.3); border-radius: 7px; background: rgba(130,190,150,.15); color: #c9e6d1; font: 700 8px Consolas; letter-spacing: .3px; }
 .upgrade-button span { color: #e5cd8b; }
 .upgrade-button:disabled { cursor: not-allowed; opacity: 0.72; }
+.upgrade-button:not(:disabled) { transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+.upgrade-button:not(:disabled):hover { background: rgba(130,190,150,.24); border-color: rgba(164,213,177,.46); }
+.upgrade-button:not(:disabled):active { transform: scale(.985); }
 .demolish-link { border: 0; background: none; color: #e2a39a; font: 500 8px Consolas; padding: 10px 0 0; }
 .time-controls { pointer-events: auto; position: absolute; right: 25px; top: 104px; display: flex; align-items: center; gap: 4px; padding: 5px 7px; border-radius: 9px; }
 .time-title { color: #849a9c; font: 500 7px Consolas; letter-spacing: .7px; padding: 0 6px 0 2px; }
