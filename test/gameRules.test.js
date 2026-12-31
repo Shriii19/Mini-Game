@@ -20,6 +20,11 @@ test('isInGrid supports a one-tile grid', () => {
   assert.equal(isInGrid(0, 0, 1), true);
   assert.equal(isInGrid(1, 0, 1), false);
 });
+test('hasAdjacentRoad rejects diagonal and distant tiles', () => {
+  const items = [{ type: 'road', col: 5, row: 5 }];
+  assert.equal(hasAdjacentRoad(items, 6, 6), false);
+  assert.equal(hasAdjacentRoad(items, 7, 5), false);
+});
 
 test('isInGrid rejects coordinates outside the map', () => {
   assert.equal(isInGrid(0, 21, 22), true);
