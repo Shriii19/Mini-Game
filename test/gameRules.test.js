@@ -16,6 +16,10 @@ test('clamp preserves exact boundary values', () => {
   assert.equal(clamp(0, 0, 10), 0);
   assert.equal(clamp(10, 0, 10), 10);
 });
+test('isInGrid supports a one-tile grid', () => {
+  assert.equal(isInGrid(0, 0, 1), true);
+  assert.equal(isInGrid(1, 0, 1), false);
+});
 
 test('isInGrid rejects coordinates outside the map', () => {
   assert.equal(isInGrid(0, 21, 22), true);
