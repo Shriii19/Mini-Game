@@ -73,6 +73,9 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .metric-copy span { color: #91a29f; font: 400 9px Consolas; margin-top: 1px; white-space: nowrap; }
 .metric-bar { height: 3px; width: 88px; border-radius: 5px; background: rgba(255,255,255,.09); margin-top: 5px; overflow: hidden; }
 .metric-bar i { display: block; height: 100%; border-radius: inherit; background: #8bc5a3; }
+.metric-bar i { transition: width .35s ease; }
+.metric { transition: background .15s ease; }
+.metric:hover { background: rgba(255,255,255,.018); }
 .game-layout { position: absolute; inset: 155px 0 31px; z-index: 2; pointer-events: none; }
 .left-rail { pointer-events: auto; position: absolute; top: 16px; bottom: 14px; left: 18px; width: 76px; border-radius: 14px; display: flex; flex-direction: column; align-items: stretch; padding: 12px 7px 9px; }
 .rail-heading { font: 500 7px Consolas; text-align: center; color: #718894; letter-spacing: 1px; padding: 6px 0 13px; }
