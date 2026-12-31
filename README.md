@@ -49,6 +49,10 @@ npm run check
 
 Vite writes the production site to the `dist/` folder. You can deploy that folder to a static hosting provider such as Vercel, Netlify or Cloudflare Pages.
 
+### Deployment
+
+Run `npm run deploy:check` before publishing. The repository includes Vercel and Netlify configuration for the `dist/` output.
+
 ## How to play
 
 - **Build menu:** Choose a building category, then click a building card.
