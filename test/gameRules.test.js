@@ -166,3 +166,7 @@ test('normalizeSave rounds fractional simulation day', () => {
   const saved = normalizeSave({ items: [], day: 8.6 });
   assert.equal(saved.day, 9);
 });
+test('normalizeSave rejects negative saved coordinates', () => {
+  const saved = normalizeSave({ items: [{ id: 'road-1', type: 'road', col: -1, row: 3 }] });
+  assert.equal(saved.items.length, 0);
+});
