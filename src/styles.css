@@ -96,6 +96,8 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .panel-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
 .eyebrow { color: #87a79b; font: 500 8px Consolas; letter-spacing: 1.35px; }
 .panel-heading h2 { margin: 4px 0 0; font: 700 20px 'Segoe UI'; letter-spacing: -.65px; color: #eef4f0; }
+.panel-heading h2 { text-wrap: balance; }
+.panel-heading { background: linear-gradient(180deg, rgba(255,255,255,.012), transparent); }
 .count-pill { border: 1px solid rgba(155,195,170,.2); border-radius: 20px; padding: 5px 8px; color: #a6cbb4; font: 500 7px Consolas; letter-spacing: .6px; white-space: nowrap; }
 .tool-row { display: flex; gap: 7px; padding: 12px 0 10px; flex-shrink: 0; }
 .tool-chip { border: 1px solid rgba(197,216,207,.13); background: rgba(255,255,255,.035); color: #9aacb2; border-radius: 7px; padding: 7px 10px; font: 600 9px Consolas; }
