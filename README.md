@@ -107,3 +107,4 @@ The game does not require an API key, external database, or paid asset pack. Bui
 - Utility planning: monitor electricity and water capacity before expanding residential or commercial areas.
 - Public services: build schools, clinics, parks and safety stations to support population wellbeing.
 - Milestone planning: reach population and service goals to unlock additional building options.
+- Event decisions: review each city event's budget and happiness effects before accepting or declining it.
