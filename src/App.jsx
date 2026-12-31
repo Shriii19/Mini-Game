@@ -299,7 +299,7 @@ export default function App() {
         </div>
       </header>
 
-      <section className="metrics-bar">
+      <section className="metrics-bar" aria-label="City status metrics" aria-live="polite">
         <Metric label="CITY FUNDS" value={money(funds)} icon="$" tone={funds < 1000 ? 'danger' : 'money'} detail={`${metrics.net >= 0 ? '+' : ''}${money(metrics.net)} / day`} />
         <Metric label="POPULATION" value={population.toLocaleString()} icon="♟" detail={`${metrics.housing.toLocaleString()} housing capacity`} />
         <Metric label="HAPPINESS" value={`${happiness}%`} icon="☺" tone={happiness < 40 ? 'danger' : 'happy'} detail={happiness >= 70 ? 'Citizens are content' : happiness >= 45 ? 'Needs attention' : 'Unhappy citizens'} />
