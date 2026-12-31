@@ -62,7 +62,7 @@ export function normalizeSave(data) {
     day: Number.isFinite(data.day) ? Math.max(1, Math.round(data.day)) : 1,
     taxRate: Number.isFinite(data.taxRate) ? clamp(Math.round(data.taxRate), 3, 18) : 9,
     cityName: typeof data.cityName === 'string' && data.cityName.trim()
-      ? data.cityName.trim().slice(0, 22)
+      ? data.cityName.trim().replace(/\s+/g, ' ').slice(0, 22)
       : 'New Haven',
     savedAt: typeof data.savedAt === 'string' && !Number.isNaN(Date.parse(data.savedAt))
       ? data.savedAt

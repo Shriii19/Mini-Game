@@ -74,3 +74,7 @@ test('normalizeSave rounds fractional tax rates', () => {
   const saved = normalizeSave({ items: [], taxRate: 12.6 });
   assert.equal(saved.taxRate, 13);
 });
+test('normalizeSave collapses whitespace in city names', () => {
+  const saved = normalizeSave({ items: [], cityName: '  Green   Valley  ' });
+  assert.equal(saved.cityName, 'Green Valley');
+});
