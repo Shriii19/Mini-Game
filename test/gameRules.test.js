@@ -85,3 +85,10 @@ test('normalizeSave rejects empty item identifiers', () => {
   ] });
   assert.equal(saved.items.length, 0);
 });
+test('normalizeSave trims item identifiers and types', () => {
+  const saved = normalizeSave({ items: [
+    { id: '  road-1  ', type: ' road ', col: 1, row: 1 },
+  ] });
+  assert.equal(saved.items[0].id, 'road-1');
+  assert.equal(saved.items[0].type, 'road');
+});
