@@ -176,6 +176,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .bottom-bar { backdrop-filter: blur(10px); }
 .toast { position: absolute; z-index: 20; bottom: 48px; left: 50%; transform: translateX(-50%); max-width: min(92vw, 510px); padding: 11px 16px; border: 1px solid rgba(175,218,183,.24); border-radius: 9px; background: rgba(14,33,29,.94); color: #d5e9da; box-shadow: 0 12px 35px rgba(0,0,0,.3); font: 500 9px Consolas; text-align: center; backdrop-filter: blur(12px); animation: toast-in .2s ease-out; }
 .toast span { color: #b9d68d; margin-right: 9px; }
+.toast { border-radius: 11px; box-shadow: 0 14px 38px rgba(0,0,0,.36); }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .modal-backdrop { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(6,13,20,.65); backdrop-filter: blur(8px); padding: 20px; }
 .welcome-modal, .confirm-modal { width: min(440px, 100%); border-radius: 18px; padding: 28px 30px 24px; background: rgba(15,30,40,.96); box-shadow: 0 30px 90px rgba(0,0,0,.45); }
