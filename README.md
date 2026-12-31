@@ -109,3 +109,4 @@ The game does not require an API key, external database, or paid asset pack. Bui
 - Milestone planning: reach population and service goals to unlock additional building options.
 - Event decisions: review each city event's budget and happiness effects before accepting or declining it.
 - Upgrade planning: inspect eligible structures to determine whether an upgrade will benefit the current city budget.
+- Bulldoze planning: reserve funds when removing structures because the tool returns only a partial construction refund.
