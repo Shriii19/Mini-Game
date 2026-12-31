@@ -268,7 +268,7 @@ export default function App() {
     { title: 'A greener place', detail: 'Build 3 parks or recycling centres', done: items.filter((i) => ['park', 'recycling'].includes(i.type)).length >= 3, progress: items.filter((i) => ['park', 'recycling'].includes(i.type)).length, total: 3 },
   ], [items, population]);
 
-  const selectedBuildDef = getBuilding(activeTool);
+  const selectedBuildDef = useMemo(() => getBuilding(activeTool), [activeTool]);
   const formatSaved = useMemo(() => lastSaved
     ? new Date(lastSaved).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     : 'Not saved yet', [lastSaved]);
