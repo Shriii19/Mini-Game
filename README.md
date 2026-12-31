@@ -108,3 +108,4 @@ The game does not require an API key, external database, or paid asset pack. Bui
 - Public services: build schools, clinics, parks and safety stations to support population wellbeing.
 - Milestone planning: reach population and service goals to unlock additional building options.
 - Event decisions: review each city event's budget and happiness effects before accepting or declining it.
+- Upgrade planning: inspect eligible structures to determine whether an upgrade will benefit the current city budget.
