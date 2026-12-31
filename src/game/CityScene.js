@@ -526,5 +526,6 @@ export class CityScene {
       }
     });
     this.renderer.dispose();
+    this.renderer.forceContextLoss();
   }
 }
