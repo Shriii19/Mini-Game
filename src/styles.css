@@ -142,6 +142,8 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .map-coordinates span, .zoom-hint span { color: #b4d29d; padding: 0 4px; }
 .placement-hint { position: absolute; transform: translateX(-50%); z-index: 4; pointer-events: none; border-radius: 7px; padding: 8px 12px; border: 1px solid rgba(180,218,172,.28); background: rgba(12,29,25,.88); color: #cfe7d1; font: 500 9px Consolas; box-shadow: 0 8px 25px rgba(0,0,0,.25); white-space: nowrap; }
 .placement-hint span { color: #88a397; margin-left: 8px; }
+.placement-hint { animation: placement-in .18s ease-out; }
+@keyframes placement-in { from { opacity: 0; transform: translate(-50%, 5px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .selected-card { pointer-events: auto; position: absolute; right: 24px; bottom: 24px; width: 292px; border-radius: 13px; padding: 14px; z-index: 5; }
 .close-card { position: absolute; right: 9px; top: 7px; background: none; border: 0; color: #9aabb0; font-size: 21px; }
 .selected-top { display: flex; gap: 10px; align-items: center; }
