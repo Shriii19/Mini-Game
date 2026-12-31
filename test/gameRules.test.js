@@ -158,3 +158,7 @@ test('normalizeSave clamps low happiness to zero', () => {
   const saved = normalizeSave({ items: [], happiness: -12 });
   assert.equal(saved.happiness, 0);
 });
+test('normalizeSave rounds fractional population', () => {
+  const saved = normalizeSave({ items: [], population: 42.6 });
+  assert.equal(saved.population, 43);
+});
