@@ -405,12 +405,12 @@ export default function App() {
           <button className="demolish-link" onClick={() => setActiveTool('bulldoze')}>⌫ Select bulldoze tool</button>
         </div>}
 
-        <div className="time-controls glass-panel">
+        <div className="time-controls glass-panel" role="group" aria-label="Simulation speed">
           <span className="time-title">SIMULATION</span>
-          <button className={speed === 0 ? 'active' : ''} onClick={() => setSpeed(0)} title="Pause">Ⅱ</button>
-          <button className={speed === 1 ? 'active' : ''} onClick={() => setSpeed(1)} title="Normal speed">▶</button>
-          <button className={speed === 2 ? 'active' : ''} onClick={() => setSpeed(2)} title="2x speed">▶▶</button>
-          <button className={speed === 3 ? 'active' : ''} onClick={() => setSpeed(3)} title="3x speed">▶▶▶</button>
+          <button type="button" className={speed === 0 ? 'active' : ''} aria-pressed={speed === 0} aria-label="Pause simulation" onClick={() => setSpeed(0)} title="Pause">Ⅱ</button>
+          <button type="button" className={speed === 1 ? 'active' : ''} aria-pressed={speed === 1} aria-label="Run simulation at normal speed" onClick={() => setSpeed(1)} title="Normal speed">▶</button>
+          <button type="button" className={speed === 2 ? 'active' : ''} aria-pressed={speed === 2} aria-label="Run simulation at 2 times speed" onClick={() => setSpeed(2)} title="2x speed">▶▶</button>
+          <button type="button" className={speed === 3 ? 'active' : ''} aria-pressed={speed === 3} aria-label="Run simulation at 3 times speed" onClick={() => setSpeed(3)} title="3x speed">▶▶▶</button>
         </div>
       </main>
 
