@@ -18,3 +18,9 @@ test('catalog building upkeep values are non-negative integers', () => {
     assert.equal(building.upkeep >= 0, true, building.id);
   }
 });
+test('catalog building unlock thresholds are valid', () => {
+  for (const building of CATALOG) {
+    assert.equal(Number.isInteger(building.unlock), true, building.id);
+    assert.equal(building.unlock >= 0, true, building.id);
+  }
+});
