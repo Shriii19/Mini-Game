@@ -133,6 +133,8 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .world-controls { position: absolute; pointer-events: none; top: 18px; right: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 7px; text-shadow: 0 2px 8px rgba(10,20,26,.6); }
 .world-label { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 9px; background: rgba(13,27,36,.72); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(10px); }
 .world-pulse { width: 7px; height: 7px; border-radius: 50%; background: #9bd5ae; box-shadow: 0 0 12px #9bd5ae; }
+.world-pulse { animation: world-pulse 2s ease-in-out infinite; }
+@keyframes world-pulse { 50% { box-shadow: 0 0 18px #9bd5ae; opacity: .72; } }
 .world-label b, .world-label small { display: block; }
 .world-label b { font: 700 8px Consolas; letter-spacing: .8px; color: #e2eee7; }
 .world-label small { color: #9bada7; font: 400 7px Consolas; margin-top: 3px; }
