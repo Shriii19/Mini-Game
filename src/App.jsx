@@ -416,7 +416,7 @@ export default function App() {
 
       <footer className="bottom-bar"><span><i className="online-dot"/> WORLD RUNNING</span><span>MINI CITY SIMULATION <b>1.0</b></span><span>LAST SAVE · {formatSaved}</span></footer>
 
-      {toast && <div className="toast"><span>✦</span>{toast}</div>}
+      {toast && <div className="toast" role="status" aria-live="polite"><span aria-hidden="true">✦</span>{toast}</div>}
 
       {showGuide && <div className="modal-backdrop"><div className="welcome-modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="welcome-title"><div className="welcome-symbol" aria-hidden="true">⌂</div><span className="eyebrow">YOUR MAYORAL TERM BEGINS</span><h1 id="welcome-title">Build a city<br/><em>worth living in.</em></h1><p>Start with a few homes, connect them with roads, and grow a thriving community. Every choice has a cost — and a consequence.</p><div className="guide-steps"><div><b>01</b><span>Choose a building in the left menu.</span></div><div><b>02</b><span>Click an empty tile beside a road.</span></div><div><b>03</b><span>Watch residents arrive and your city evolve.</span></div></div><button type="button" className="primary-wide" onClick={() => setShowGuide(false)}>ENTER YOUR CITY <span aria-hidden="true">→</span></button><small>TIP: Use the mouse wheel to zoom and drag to rotate the city.</small></div></div>}
 
