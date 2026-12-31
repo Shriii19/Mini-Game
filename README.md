@@ -53,6 +53,8 @@ Vite writes the production site to the `dist/` folder. You can deploy that folde
 
 Run `npm run deploy:check` before publishing. The repository includes Vercel and Netlify configuration for the `dist/` output.
 
+For Vercel, import the repository and keep the detected Vite build settings. `vercel.json` supplies the build and SPA routing configuration.
+
 ## How to play
 
 - **Build menu:** Choose a building category, then click a building card.
