@@ -32,3 +32,8 @@ test('getBuilding resolves known and unknown entries', () => {
   assert.equal(getBuilding('road')?.name, 'Road');
   assert.equal(getBuilding('not-a-building'), undefined);
 });
+test('city hall is a free starter building', () => {
+  const cityHall = getBuilding('cityhall');
+  assert.equal(cityHall.cost, 0);
+  assert.equal(cityHall.unlock, 0);
+});
