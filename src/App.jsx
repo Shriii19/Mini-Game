@@ -83,7 +83,6 @@ export default function App() {
   const [showGuide, setShowGuide] = useState(!savedState);
   const [cityRename, setCityRename] = useState(false);
   const [renamed, setRenamed] = useState(cityName);
-  const [taxOpen, setTaxOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [lastSaved, setLastSaved] = useState(savedState?.savedAt || null);
   const metrics = useMemo(() => calculateMetrics(items, population, taxRate), [items, population, taxRate]);
