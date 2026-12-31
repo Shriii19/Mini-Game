@@ -28,3 +28,7 @@ test('catalog category order is unique', () => {
   assert.equal(CATEGORY_ORDER.includes('All'), true);
   assert.equal(new Set(CATEGORY_ORDER).size, CATEGORY_ORDER.length);
 });
+test('getBuilding resolves known and unknown entries', () => {
+  assert.equal(getBuilding('road')?.name, 'Road');
+  assert.equal(getBuilding('not-a-building'), undefined);
+});
