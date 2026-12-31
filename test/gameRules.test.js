@@ -70,3 +70,7 @@ test('normalizeSave rounds happiness to a whole percentage', () => {
   const saved = normalizeSave({ items: [], happiness: 72.6 });
   assert.equal(saved.happiness, 73);
 });
+test('normalizeSave rounds fractional tax rates', () => {
+  const saved = normalizeSave({ items: [], taxRate: 12.6 });
+  assert.equal(saved.taxRate, 13);
+});

@@ -60,7 +60,7 @@ export function normalizeSave(data) {
     population: Number.isFinite(data.population) ? Math.max(0, Math.round(data.population)) : 0,
     happiness: Number.isFinite(data.happiness) ? clamp(Math.round(data.happiness), 0, 100) : 65,
     day: Number.isFinite(data.day) ? Math.max(1, Math.round(data.day)) : 1,
-    taxRate: Number.isFinite(data.taxRate) ? clamp(data.taxRate, 3, 18) : 9,
+    taxRate: Number.isFinite(data.taxRate) ? clamp(Math.round(data.taxRate), 3, 18) : 9,
     cityName: typeof data.cityName === 'string' && data.cityName.trim()
       ? data.cityName.trim().slice(0, 22)
       : 'New Haven',
