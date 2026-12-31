@@ -321,7 +321,7 @@ export default function App() {
         <section className="side-panel glass-panel" aria-label={`${activePanel[0].toUpperCase()}${activePanel.slice(1)} panel`}>
           {activePanel === 'build' && <>
             <div className="panel-heading"><div><span className="eyebrow">CITY DEVELOPMENT</span><h2>Build menu</h2></div><span className="count-pill">{metrics.buildings} BUILT</span></div>
-            <div className="tool-row">
+            <div className="tool-row" role="group" aria-label="Construction tools">
               <button className={`tool-chip ${activeTool === 'inspect' ? 'selected' : ''}`} type="button" aria-pressed={activeTool === 'inspect'} onClick={() => setActiveTool('inspect')}>⌖ Inspect</button>
               <button className={`tool-chip ${activeTool === 'bulldoze' ? 'selected danger-tool' : ''}`} type="button" aria-pressed={activeTool === 'bulldoze'} onClick={() => { setActiveTool('bulldoze'); setSelectedId(null); }}>⌫ Bulldoze</button>
             </div>
