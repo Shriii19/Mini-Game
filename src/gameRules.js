@@ -35,7 +35,9 @@ export function normalizeSave(data) {
   const items = data.items.filter((item) =>
     item
     && typeof item.id === 'string'
+    && item.id.trim().length > 0
     && typeof item.type === 'string'
+    && item.type.trim().length > 0
     && Number.isInteger(item.col)
     && Number.isInteger(item.row)
     && item.col >= 0

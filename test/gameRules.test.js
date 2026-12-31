@@ -78,3 +78,10 @@ test('normalizeSave collapses whitespace in city names', () => {
   const saved = normalizeSave({ items: [], cityName: '  Green   Valley  ' });
   assert.equal(saved.cityName, 'Green Valley');
 });
+test('normalizeSave rejects empty item identifiers', () => {
+  const saved = normalizeSave({ items: [
+    { id: '', type: 'road', col: 1, row: 1 },
+    { id: 'valid', type: '   ', col: 2, row: 2 },
+  ] });
+  assert.equal(saved.items.length, 0);
+});
