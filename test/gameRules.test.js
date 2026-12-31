@@ -133,3 +133,7 @@ test('normalizeSave rejects null or missing save data', () => {
 test('normalizeSave rejects non-array item lists', () => {
   assert.equal(normalizeSave({ items: 'road' }), null);
 });
+test('normalizeSave raises sub-level levels to one', () => {
+  const saved = normalizeSave({ items: [{ id: 'house-1', type: 'house', col: 3, row: 3, level: -4 }] });
+  assert.equal(saved.items[0].level, 1);
+});
