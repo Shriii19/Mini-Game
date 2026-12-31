@@ -274,7 +274,8 @@ export default function App() {
   return (
     <div className="game-shell">
       <a className="skip-link" href="#city-game">Skip to city game</a>
-      <canvas className="city-canvas" ref={canvasRef} aria-label="3D city building world" tabIndex={0} />
+      <canvas className="city-canvas" ref={canvasRef} aria-label="3D city building world" aria-describedby="world-controls-description" tabIndex={0} />
+      <p className="sr-only" id="world-controls-description">Use the build menu to select a structure, then click an empty connected tile. Drag to rotate, right-drag to pan, and use the wheel to zoom.</p>
       <div className="world-vignette" />
 
       <header className="topbar">
