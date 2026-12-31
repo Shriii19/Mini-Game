@@ -15,7 +15,8 @@ const starterItems = [
   { id: 'road-06', type: 'road', col: 10, row: 12, level: 1 },
 ];
 
-const money = (value) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.round(value));
+const currencyFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const money = (value) => currencyFormatter.format(Math.round(value));
 const sum = (arr, fn) => arr.reduce((total, item) => total + (fn(item) || 0), 0);
 const clamp = (n, min, max) => clampValue(n, min, max);
 const uniqueId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
