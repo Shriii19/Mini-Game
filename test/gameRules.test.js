@@ -137,3 +137,7 @@ test('normalizeSave raises sub-level levels to one', () => {
   const saved = normalizeSave({ items: [{ id: 'house-1', type: 'house', col: 3, row: 3, level: -4 }] });
   assert.equal(saved.items[0].level, 1);
 });
+test('normalizeSave replaces fractional building levels', () => {
+  const saved = normalizeSave({ items: [{ id: 'house-1', type: 'house', col: 3, row: 3, level: 2.5 }] });
+  assert.equal(saved.items[0].level, 1);
+});
