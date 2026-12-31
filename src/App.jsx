@@ -169,8 +169,8 @@ export default function App() {
       }
       const def = getBuilding(activeTool);
       if (!def || activeTool === 'cityhall') return;
-      if (funds < def.cost) { pushToast(`Not enough funds. You need ${money(def.cost)}.`); return; }
       if (def.unlock > population) { pushToast(`This building unlocks at ${def.unlock} residents.`); return; }
+      if (funds < def.cost) { pushToast(`Not enough funds. You need ${money(def.cost)}.`); return; }
       if (!isInGrid(cell.col, cell.row, GRID)) return;
       if (def.id === 'road') {
         if (items.length > 0 && !hasAdjacentRoad(items, cell.col, cell.row)) {
