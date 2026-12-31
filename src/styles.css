@@ -203,6 +203,9 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 .event-actions { display: flex; gap: 6px; }
 .event-actions button, .confirm-modal button { border: 1px solid rgba(157,209,170,.22); background: rgba(133,193,151,.16); color: #cde8d3; border-radius: 6px; padding: 7px 9px; font: 600 8px Consolas; }
 .event-actions .secondary-event, .confirm-modal .secondary-event { border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: #9fb0b3; }
+.event-actions button { transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+.event-actions button:hover { background: rgba(133,193,151,.24); border-color: rgba(157,209,170,.38); }
+.event-actions button:active { transform: scale(.96); }
 .event-close { position: absolute; right: 8px; top: 5px; border: 0; background: none; color: #8da1a3; font-size: 18px; }
 .event-toast { animation: event-in .24s ease-out; }
 @keyframes event-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
