@@ -19,6 +19,11 @@ test('isInGrid rejects coordinates outside the map', () => {
   assert.equal(isInGrid(22, 4, 22), false);
   assert.equal(isInGrid(1.5, 4, 22), false);
 });
+test('isInGrid rejects invalid grid sizes', () => {
+  assert.equal(isInGrid(1, 1, 0), false);
+  assert.equal(isInGrid(1, 1, -1), false);
+  assert.equal(isInGrid(1, 1, 22.5), false);
+});
 
 test('hasAdjacentRoad only matches orthogonal neighbours', () => {
   const items = [{ type: 'road', col: 10, row: 9 }];

@@ -6,7 +6,9 @@ export const clamp = (value, minimum, maximum) => {
 };
 
 export function isInGrid(col, row, gridSize) {
-  return Number.isInteger(col)
+  return Number.isInteger(gridSize)
+    && gridSize > 0
+    && Number.isInteger(col)
     && Number.isInteger(row)
     && col >= 0
     && row >= 0
