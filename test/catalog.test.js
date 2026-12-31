@@ -6,3 +6,9 @@ test('catalog building ids are unique', () => {
   const ids = CATALOG.map((building) => building.id);
   assert.equal(new Set(ids).size, ids.length);
 });
+test('catalog building costs are non-negative integers', () => {
+  for (const building of CATALOG) {
+    assert.equal(Number.isInteger(building.cost), true, building.id);
+    assert.equal(building.cost >= 0, true, building.id);
+  }
+});
