@@ -363,7 +363,7 @@ export default function App() {
             <div className="budget-row"><span><i className="income-dot"/> Estimated income</span><b className="positive">+{money(metrics.dailyIncome)}</b></div>
             <div className="budget-row"><span><i className="expense-dot"/> Operating expenses</span><b className="negative">−{money(metrics.dailyExpenses)}</b></div>
             <div className="budget-divider" />
-            <div className="tax-control"><div><b>Resident tax rate</b><strong>{taxRate}%</strong></div><input type="range" min="3" max="18" value={taxRate} onChange={(e) => setTaxRate(clamp(Number(e.target.value), 3, 18))}/><div className="range-labels"><span>3% · Low</span><span>18% · High</span></div><p>Higher taxes increase city revenue but can reduce citizen happiness.</p></div>
+            <div className="tax-control"><div><b id="tax-rate-label">Resident tax rate</b><strong>{taxRate}%</strong></div><input type="range" min="3" max="18" value={taxRate} aria-labelledby="tax-rate-label" aria-valuetext={`${taxRate} percent`} onChange={(e) => setTaxRate(clamp(Number(e.target.value), 3, 18))}/><div className="range-labels"><span>3% · Low</span><span>18% · High</span></div><p>Higher taxes increase city revenue but can reduce citizen happiness.</p></div>
             <div className="info-note">Daily figures are estimates. More residents and active businesses create a stronger tax base.</div>
           </>}
 
