@@ -162,3 +162,7 @@ test('normalizeSave rounds fractional population', () => {
   const saved = normalizeSave({ items: [], population: 42.6 });
   assert.equal(saved.population, 43);
 });
+test('normalizeSave rounds fractional simulation day', () => {
+  const saved = normalizeSave({ items: [], day: 8.6 });
+  assert.equal(saved.day, 9);
+});
