@@ -12,3 +12,9 @@ test('catalog building costs are non-negative integers', () => {
     assert.equal(building.cost >= 0, true, building.id);
   }
 });
+test('catalog building upkeep values are non-negative integers', () => {
+  for (const building of CATALOG) {
+    assert.equal(Number.isInteger(building.upkeep), true, building.id);
+    assert.equal(building.upkeep >= 0, true, building.id);
+  }
+});
