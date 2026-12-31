@@ -239,6 +239,7 @@ export default function App() {
   const resetGame = () => {
     setItems(starterItems); setFunds(18000); setPopulation(0); setHappiness(65); setDay(1); setTaxRate(9); setLastEventDay(0);
     setCityName('New Haven'); setRenamed('New Haven'); setCityRename(false); setSelectedId(null); setActiveTool('inspect'); setHoverCell(null); setSpeed(1); setEvent(null); setConfirmReset(false); setShowGuide(true);
+    setActivePanel('build'); setActiveCategory('All');
     pushToast('A new city is ready.');
   };
 
