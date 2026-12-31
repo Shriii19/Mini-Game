@@ -146,6 +146,8 @@ button:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px s
 @keyframes placement-in { from { opacity: 0; transform: translate(-50%, 5px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .selected-card { pointer-events: auto; position: absolute; right: 24px; bottom: 24px; width: 292px; border-radius: 13px; padding: 14px; z-index: 5; }
 .close-card { position: absolute; right: 9px; top: 7px; background: none; border: 0; color: #9aabb0; font-size: 21px; }
+.close-card { width: 28px; height: 28px; border-radius: 7px; transition: background .15s ease, color .15s ease; }
+.close-card:hover { background: rgba(255,255,255,.06); color: #dce9e2; }
 .selected-top { display: flex; gap: 10px; align-items: center; }
 .building-icon.large { width: 43px; height: 43px; flex-basis: 43px; font-size: 21px; }
 .selected-top h3 { margin: 3px 0 1px; font: 700 15px 'Segoe UI'; }
