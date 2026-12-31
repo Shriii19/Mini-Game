@@ -141,3 +141,7 @@ test('normalizeSave replaces fractional building levels', () => {
   const saved = normalizeSave({ items: [{ id: 'house-1', type: 'house', col: 3, row: 3, level: 2.5 }] });
   assert.equal(saved.items[0].level, 1);
 });
+test('normalizeSave truncates overly long city names', () => {
+  const saved = normalizeSave({ items: [], cityName: 'A'.repeat(30) });
+  assert.equal(saved.cityName.length, 22);
+});
