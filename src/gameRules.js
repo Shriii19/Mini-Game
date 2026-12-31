@@ -46,9 +46,10 @@ export function normalizeSave(data) {
     && item.row < 22
   ).filter((item) => {
     const key = `${item.col}:${item.row}`;
-    if (occupied.has(key) || ids.has(item.id)) return false;
+    const id = item.id.trim();
+    if (occupied.has(key) || ids.has(id)) return false;
     occupied.add(key);
-    ids.add(item.id);
+    ids.add(id);
     return true;
   }).map((item) => ({
     ...item,

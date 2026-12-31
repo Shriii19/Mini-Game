@@ -92,3 +92,10 @@ test('normalizeSave trims item identifiers and types', () => {
   assert.equal(saved.items[0].id, 'road-1');
   assert.equal(saved.items[0].type, 'road');
 });
+test('normalizeSave detects duplicate ids after trimming', () => {
+  const saved = normalizeSave({ items: [
+    { id: 'road-1', type: 'road', col: 1, row: 1 },
+    { id: ' road-1 ', type: 'road', col: 2, row: 2 },
+  ] });
+  assert.equal(saved.items.length, 1);
+});
