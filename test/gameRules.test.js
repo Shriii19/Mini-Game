@@ -130,3 +130,6 @@ test('normalizeSave rejects null or missing save data', () => {
   assert.equal(normalizeSave(null), null);
   assert.equal(normalizeSave({}), null);
 });
+test('normalizeSave rejects non-array item lists', () => {
+  assert.equal(normalizeSave({ items: 'road' }), null);
+});
