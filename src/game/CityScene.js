@@ -511,6 +511,7 @@ export class CityScene {
   dispose() {
     this.disposed = true;
     cancelAnimationFrame(this.frame);
+    this.frame = null;
     this.canvas.removeEventListener('pointerdown', this.onPointerDown);
     this.canvas.removeEventListener('pointerup', this.onPointerUp);
     this.canvas.removeEventListener('pointermove', this.onPointerMove);
